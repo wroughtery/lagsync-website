@@ -11,17 +11,17 @@ const faqItems = [
   {
     category: 'Setup',
     question: 'Nothing happens when I move the slider',
-    answer: `Walk through these in order: (1) the big toggle at the top of the popup must be on; (2) check Site Mode in Settings - <em>Only listed</em> / <em>Exclude listed</em> can keep LagSync out of the page; (3) reload the tab after enabling, since hooks install at <code class="text-cyan-400">document_start</code>; (4) iframe players intentionally disable trim. If <code class="text-cyan-400">mode: none</code> appears in stats view, the page exposes no pipeline LagSync can hook.`,
+    answer: `Walk through these in order: (1) the big toggle at the top of the popup must be on; (2) check <strong>Settings &rarr; Site access</strong> (or click <strong>Allow on this site</strong> in the popup if the site isn't in the built-in 19-site list yet); (3) reload the tab after enabling, since hooks install at <code class="text-cyan-400">document_start</code>; (4) iframe players intentionally disable trim. If <code class="text-cyan-400">mode: none</code> appears in stats view, the page exposes no pipeline LagSync can hook.`,
   },
   {
     category: 'Playback',
     question: 'Why does the popup say "Starts adjusting in ~Xs"?',
-    answer: `For <em>increases</em>, LagSync waits for already-buffered video to drain (or trims it, when allowed) before the new delayed segments reach the player. The countdown estimates when the new delay first becomes audible. <strong>Decreases and turning off are immediate.</strong> Trim-blocked sites (Netflix, Prime, no-DVR live, iframes) cannot shorten the wait.`,
+    answer: `For delay <em>increases</em> while already on, LagSync leaves buffered video intact on VOD sites so playback quality stays steady, so the new delay arrives once the already-buffered video plays out. Turning LagSync on or off mid-video on YouTube and other VOD sites trims once and takes effect within ~10 seconds. Trim-blocked sites (Netflix, Prime, no-DVR live, iframes) cannot shorten the wait.`,
   },
   {
     category: 'Performance',
     question: 'Stuttering or rebuffering after changing delay',
-    answer: `Drop one step in <strong>Delay increase speed</strong> (Instant -> Fast -> Balanced -> Gentle), or raise <strong>Max buffer ahead</strong> to 10s/20s. Lock the player's quality during testing. On Prime, Instant mode is intentionally a single hard-jump and may briefly stall once. If hardware acceleration is off, frame capture (canvas) will be CPU-heavy.`,
+    answer: `Drop one step in <strong>Delay increase speed</strong> (Instant &rarr; Fast &rarr; Balanced &rarr; Gentle), and keep <strong>Max buffer ahead</strong> at <strong>0 (Off)</strong> on video-on-demand sites to avoid quality drops. Lock the player's quality during testing. On Prime, Instant mode is intentionally a single hard-jump and may briefly stall once. Confirm browser hardware acceleration is enabled for live-stream frame capture.`,
   },
   {
     category: 'Playback',
@@ -36,7 +36,7 @@ const faqItems = [
   {
     category: 'Platforms',
     question: 'Does it work on Netflix, Prime Video, Disney+?',
-    answer: `Yes. These are DRM and trim is blocked, so increases only kick in once the existing buffer drains. Start near 180 ms. On Prime, Auto-optimize sets <strong>Instant + 0s buffer</strong>. Set a fixed streaming quality in account settings and reload the player after changing extension settings.`,
+    answer: `Yes on Chrome, Edge, and Firefox (and Netflix works on Safari; Prime Video is not supported on Safari due to FairPlay native HLS). These are DRM and trim is blocked, so increases only kick in once the existing buffer drains. Start near 180 ms. On Prime, Auto-optimize sets <strong>Instant + 0s buffer</strong>. Set a fixed streaming quality in account settings and reload the player after changing extension settings.`,
   },
   {
     category: 'Platforms',
@@ -66,12 +66,12 @@ const faqItems = [
   {
     category: 'Privacy',
     question: 'Privacy - what data does LagSync collect?',
-    answer: `None is sent anywhere. Stats (total sync time, session count, top sites, delay distribution) are stored <strong>locally on this device only</strong>. No telemetry, no account, no server. Turn it off in Settings -> Privacy.`,
+    answer: `Nothing is collected automatically. Usage stats (total sync time, session count, top sites, delay distribution) are stored <strong>locally on this device only</strong> &mdash; turn them off anytime in Settings &rarr; Privacy. The only thing LagSync can ever send is an optional bug report you explicitly review and submit under <strong>Settings &rarr; Report a problem</strong>.`,
   },
   {
     category: 'Reporting',
     question: 'How do I file a useful bug report?',
-    answer: `Include browser + version, OS, site/content type, expected vs actual behavior, and whether reload reproduces it. Then run this in the affected tab console:
+    answer: `The fastest way is <strong>Settings &rarr; Report a problem</strong> inside LagSync (Chrome, Edge, Firefox) &mdash; you can inspect the exact diagnostic payload before sending. For manual reports by email, include browser + version, OS, site/content type, expected vs actual behavior, and run this in the affected tab console:
     <pre class="mt-3 p-3 bg-black/50 border border-white/5 rounded text-xs text-slate-300 overflow-x-auto"><code>window.dispatchEvent(new CustomEvent('__btSyncCmd', { detail: JSON.stringify({ type: 'DIAGNOSE', msgId: 1 }) }));
 window.addEventListener('__btSyncResp', e => console.log(JSON.parse(JSON.stringify(e.detail))), { once: true });</code></pre>
     <p class="text-sm text-slate-400 mt-3">The <code class="text-cyan-400">mode</code> field (<code class="text-cyan-400">canvas</code> / <code class="text-cyan-400">mse</code> / <code class="text-cyan-400">webaudio</code> / <code class="text-cyan-400">none</code>) tells us which pipeline picked you.</p>`,

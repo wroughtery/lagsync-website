@@ -1,6 +1,7 @@
 ---
 import Layout from '../layouts/Layout.astro';
 import Footer from '../components/Footer.astro';
+import { VERSION } from '../config';
 ---
 
 <Layout title="Documentation | LagSync"
@@ -66,6 +67,14 @@ import Footer from '../components/Footer.astro';
               By default, LagSync delays the video to match lagging Bluetooth audio. Audio Mode flips this behavior natively, which is sometimes required by strict DRM players.
             </li>
             <li>
+              <span class="text-white font-semibold">Delay Range:</span>
+              Set the maximum delay under Settings &rarr; Delay Range (anywhere from 100 ms to 30000 ms). Presets, keyboard shortcuts, and the headphone test follow the same limit. Live streams delayed by frame capture still top out at 1500 ms.
+            </li>
+            <li>
+              <span class="text-white font-semibold">Site Access:</span>
+              LagSync ships with access to 19 major video sites by default. Add any other site one at a time via Allow on this site in the popup or Settings &rarr; Site access.
+            </li>
+            <li>
               <span class="text-white font-semibold">Auto-Settings:</span>
               When enabled, LagSync automatically detects the best underlying pipeline (MSE vs Canvas) for the specific video player you are watching to prevent errors.
             </li>
@@ -86,7 +95,7 @@ import Footer from '../components/Footer.astro';
         <section class="p-8 bg-[#111] border border-white/5 rounded-2xl">
           <h2 class="text-white font-bold mb-4 font-['Space_Mono'] uppercase text-sm tracking-widest">Versioning</h2>
           <p class="text-slate-300 text-sm leading-relaxed">
-            LagSync's latest release is 1.3.0. This documentation and the changelog will grow over time as new versions are shipped.
+            LagSync's current store release is {VERSION} (with 1.5.1 rolling out). This documentation and the changelog grow over time as new versions are shipped.
           </p>
           <a href="/releases/" class="inline-block mt-4 text-cyan-400 hover:text-cyan-300 transition-colors">View release changelog &rarr;</a>
         </section>
