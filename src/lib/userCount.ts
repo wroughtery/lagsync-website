@@ -3,16 +3,16 @@
  * the Astro build, never in the visitor's browser). Each store exposes a
  * different metric (Chrome: weekly users, Edge: active installs, Firefox:
  * average daily users); the sum is a conservative "users" figure because the
- * Chrome number alone is a floor ("2,000 users" means >= 2,000). Safari is
- * omitted because Apple publishes no install count at all (checked via the
- * iTunes lookup API, 2026-08-17) — the displayed total is therefore an
- * undercount, which is the safe direction.
+ * Chrome number alone is a floor ("4,000 users" means >= 4,000). Safari has no
+ * public API, so it uses a conservative manually-verified floor from App Store
+ * Connect (last checked 2026-12-08).
  *
  * Every fetch has a hardcoded fallback (last manually-verified 2026-12-08)
  * so an API hiccup can never break the build or inflate the number.
  */
 
 const FALLBACKS = { chrome: 4000, edge: 604, firefox: 394 };
+const SAFARI_MANUAL_FLOOR = 300;
 
 async function chromeUsers(): Promise<number> {
   try {
@@ -54,11 +54,11 @@ async function firefoxUsers(): Promise<number> {
 }
 
 const [chrome, edge, firefox] = await Promise.all([chromeUsers(), edgeUsers(), firefoxUsers()]);
-const total = chrome + edge + firefox;
+const total = chrome + edge + firefox + SAFARI_MANUAL_FLOOR;
 
-/** Total across stores, rounded DOWN to the nearest 100 — display as "N+". */
-export const USER_COUNT_FLOOR = Math.floor(total / 100) * 100;
-/** e.g. "2,400+" */
+/** Total across stores, rounded DOWN to the nearest 1,000 — display as "N+". */
+export const USER_COUNT_FLOOR = Math.floor(total / 1000) * 1000;
+/** e.g. "5,000+" */
 export const USER_COUNT_LABEL = `${USER_COUNT_FLOOR.toLocaleString('en-US')}+`;
 
-console.log(`[userCount] chrome=${chrome} edge=${edge} firefox=${firefox} -> ${USER_COUNT_LABEL} users`);
+console.log(`[userCount] chrome=${chrome} edge=${edge} firefox=${firefox} safari=${SAFARI_MANUAL_FLOOR} -> ${USER_COUNT_LABEL} users`);
