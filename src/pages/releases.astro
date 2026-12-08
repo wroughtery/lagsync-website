@@ -14,11 +14,61 @@ import Footer from '../components/Footer.astro';
 
       <div class="space-y-8">
         <section class="p-8 bg-[#111] border border-cyan-500/30 rounded-2xl">
+          <div id="v151" class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 mb-4">
+            <h2 class="text-2xl text-white font-bold font-['Space_Mono']">1.5.1</h2>
+            <span class="text-xs text-slate-400 font-['Space_Mono'] uppercase tracking-widest">2026-12-08</span>
+          </div>
+          <p class="text-xs text-cyan-400 font-['Space_Mono'] uppercase tracking-widest mb-6">Rolling out to Chrome, Firefox, Edge, Brave, and Safari.</p>
+
+          <h3 class="text-lg text-white font-semibold font-['Space_Mono'] mt-2 mb-3">Playback</h3>
+          <ul class="list-disc pl-5 space-y-2 text-slate-300 text-sm leading-relaxed">
+            <li>Fix: turning LagSync on or off mid-video on YouTube and other video-on-demand sites now takes effect within ~10 seconds instead of waiting for the entire pre-loaded buffer (often a minute or more) to play out. Adjusting the delay while LagSync is already on still leaves the buffer untouched so playback quality stays steady.</li>
+            <li>Quality of life: this update installs silently &mdash; no release-notes tab on restart.</li>
+          </ul>
+        </section>
+
+        <section class="p-8 bg-[#111] border border-white/5 rounded-2xl">
+          <div id="v150" class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 mb-4">
+            <h2 class="text-2xl text-white font-bold font-['Space_Mono']">1.5.0</h2>
+            <span class="text-xs text-slate-400 font-['Space_Mono'] uppercase tracking-widest">2026-12-05</span>
+          </div>
+          <p class="text-xs text-slate-400 font-['Space_Mono'] uppercase tracking-widest mb-6">Live on Chrome, Firefox, Edge, Brave, and Safari.</p>
+
+          <h3 class="text-lg text-white font-semibold font-['Space_Mono'] mt-2 mb-3">Settings</h3>
+          <ul class="list-disc pl-5 space-y-2 text-slate-300 text-sm leading-relaxed">
+            <li>Feature: Max delay is now a setting (Settings &rarr; Delay Range). The slider used to stop at 1000 ms; set it anywhere from 100 ms to 30000 ms. Presets, the headphone test, and keyboard shortcuts follow the same limit.</li>
+            <li>The toolbar badge now shows delays of a second or more as 1.5s, 2.5s, 12s instead of capping at "1s".</li>
+            <li>Note: on live streams delayed by frame capture (such as Twitch in Firefox), video delay still tops out at 1500 ms.</li>
+          </ul>
+
+          <h3 class="text-lg text-white font-semibold font-['Space_Mono'] mt-6 mb-3">Popup &amp; fixes</h3>
+          <ul class="list-disc pl-5 space-y-2 text-slate-300 text-sm leading-relaxed">
+            <li>Clearer OFF state in the popup with a Turn on button when LagSync is switched off.</li>
+            <li>Fix: stats now count watch time reliably on new installs.</li>
+          </ul>
+        </section>
+
+        <section class="p-8 bg-[#111] border border-white/5 rounded-2xl">
+          <div id="v142" class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 mb-4">
+            <h2 class="text-2xl text-white font-bold font-['Space_Mono']">1.4.2</h2>
+            <span class="text-xs text-slate-400 font-['Space_Mono'] uppercase tracking-widest">2026-08-28</span>
+          </div>
+          <p class="text-xs text-slate-400 font-['Space_Mono'] uppercase tracking-widest mb-6">Live on Chrome, Firefox, Edge, and Brave.</p>
+
+          <h3 class="text-lg text-white font-semibold font-['Space_Mono'] mt-2 mb-3">Playback</h3>
+          <ul class="list-disc pl-5 space-y-2 text-slate-300 text-sm leading-relaxed">
+            <li>Fix (Firefox): Twitch and other live streams now render at full frame rate (53&ndash;60 fps on 1080p60 streams instead of ~12 fps) by keeping captured frames on the GPU.</li>
+            <li>Chrome, Edge, and Safari use the same GPU path for live-stream delay, with automatic fallback when unavailable.</li>
+            <li>Quality of life: installed silently &mdash; no release-notes tab on restart.</li>
+          </ul>
+        </section>
+
+        <section class="p-8 bg-[#111] border border-white/5 rounded-2xl">
           <div id="v141" class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 mb-4">
             <h2 class="text-2xl text-white font-bold font-['Space_Mono']">1.4.1</h2>
             <span class="text-xs text-slate-400 font-['Space_Mono'] uppercase tracking-widest">2026-08-17</span>
           </div>
-          <p class="text-xs text-cyan-400 font-['Space_Mono'] uppercase tracking-widest mb-6">Live on Chrome, Firefox, and Brave. In review on Edge.</p>
+          <p class="text-xs text-slate-400 font-['Space_Mono'] uppercase tracking-widest mb-6">Live on Chrome, Firefox, Edge, and Brave.</p>
 
           <h3 class="text-lg text-white font-semibold font-['Space_Mono'] mt-2 mb-3">Playback</h3>
           <ul class="list-disc pl-5 space-y-2 text-slate-300 text-sm leading-relaxed">

@@ -10,7 +10,7 @@ export const SITE = {
   url: 'https://lagsync.com',
 };
 
-export const VERSION = '1.4.1';
+export const VERSION = '1.5.0';
 
 // Per-store versions can lag behind each other while a release rolls out
 // (store review times differ). Keep each entry's version accurate to what
@@ -31,13 +31,13 @@ export const BROWSERS = [
   {
     name: 'Edge',
     icon: '/browsers/edge.svg',
-    note: `v1.4.0 — Live · v1.4.1 in review`,
+    note: `v${VERSION} — Live`,
     link: 'https://microsoftedge.microsoft.com/addons/detail/lagsync-bluetooth-audio/ocigopodjjobggdnklngfaceeedlkbol',
   },
   {
     name: 'Safari',
     icon: '/browsers/safari.svg',
-    note: `v1.2.2 — Live`,
+    note: `v${VERSION} — Live`,
     link: 'https://apps.apple.com/app/id6766511020',
   },
   {

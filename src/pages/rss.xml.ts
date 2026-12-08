@@ -4,6 +4,27 @@ const SITE = 'https://lagsync.com';
 
 const items = [
   {
+    title: 'LagSync 1.5.1 Released',
+    link: `${SITE}/releases#v151`,
+    pubDate: 'Tue, 08 Dec 2026 00:00:00 GMT',
+    description:
+      'Fix: turning LagSync on or off mid-video on YouTube and other video-on-demand sites now takes effect within ~10 seconds instead of waiting for the entire pre-loaded buffer to play out. Adjusting the delay while already on still leaves the buffer untouched. Installs silently.'
+  },
+  {
+    title: 'LagSync 1.5.0 Released',
+    link: `${SITE}/releases#v150`,
+    pubDate: 'Sat, 05 Dec 2026 00:00:00 GMT',
+    description:
+      'Configurable max delay (100 ms to 30000 ms under Settings -> Delay Range), improved toolbar badge formatting for delays over 1s, clearer OFF state in the popup, and a fix for usage stats on new installs.'
+  },
+  {
+    title: 'LagSync 1.4.2 Released',
+    link: `${SITE}/releases#v142`,
+    pubDate: 'Fri, 28 Aug 2026 00:00:00 GMT',
+    description:
+      'Fix (Firefox): Twitch and other live streams now render at full frame rate (53-60 fps on 1080p60 streams instead of ~12 fps) by keeping captured frames on the GPU. Chrome, Edge, and Safari use the same GPU path with automatic fallback.'
+  },
+  {
     title: 'LagSync 1.4.1 Released',
     link: `${SITE}/releases#v141`,
     pubDate: 'Mon, 17 Aug 2026 00:00:00 GMT',
@@ -68,7 +89,7 @@ export const GET: APIRoute = () => {
     `  <link>${SITE}/releases</link>\n` +
     `  <description>Release and changelog updates for LagSync.</description>\n` +
     `  <language>en-us</language>\n` +
-      `  <lastBuildDate>Mon, 17 Aug 2026 00:00:00 GMT</lastBuildDate>\n` +
+      `  <lastBuildDate>Tue, 08 Dec 2026 00:00:00 GMT</lastBuildDate>\n` +
     items
       .map(
         (item) =>
