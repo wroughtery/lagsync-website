@@ -8,20 +8,20 @@
  * iTunes lookup API, 2026-08-17) — the displayed total is therefore an
  * undercount, which is the safe direction.
  *
- * Every fetch has a hardcoded fallback (last manually-verified 2026-08-17)
+ * Every fetch has a hardcoded fallback (last manually-verified 2026-12-08)
  * so an API hiccup can never break the build or inflate the number.
  */
 
-const FALLBACKS = { chrome: 2000, edge: 254, firefox: 142 };
+const FALLBACKS = { chrome: 4000, edge: 604, firefox: 394 };
 
 async function chromeUsers(): Promise<number> {
   try {
     const res = await fetch(
-      'https://chromewebstore.google.com/detail/lagsync-bluetooth-audio-f/ijhhkocgkagcfkoinilkjdcadljdjmaf',
-      { headers: { 'accept-language': 'en' } },
+      'https://chromewebstore.google.com/detail/lagsync-bluetooth-audio-f/ijhhkocgkagcfkoinilkjdcadljdjmaf?hl=en',
+      { headers: { 'accept-language': 'en-US,en;q=0.9' } },
     );
     const html = await res.text();
-    const m = html.match(/([\d][\d., \s]*)\s*\+?\s*users/i);
+    const m = html.match(/([\d][\d.,\u00a0\s]*)\s*\+?\s*users/i);
     if (m) {
       const n = parseInt(m[1].replace(/[^\d]/g, ''), 10);
       if (n > 0 && n < 10_000_000) return n;
