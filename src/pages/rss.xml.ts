@@ -4,6 +4,13 @@ const SITE = 'https://lagsync.com';
 
 const items = [
   {
+    title: 'LagSync 1.6.0 Released',
+    link: `${SITE}/releases#v160`,
+    pubDate: 'Sat, 12 Dec 2026 00:00:00 GMT',
+    description:
+      'LagSync Pro: a one-time $4.99 upgrade with a remembered delay per site, keyboard shortcuts, custom presets and the Stats page. Everyone who installed before this release keeps every feature free, forever. The core delay and all site support stay free. Edge: removed two console errors on strict-policy sites.'
+  },
+  {
     title: 'LagSync 1.5.1 Released',
     link: `${SITE}/releases#v151`,
     pubDate: 'Tue, 08 Dec 2026 00:00:00 GMT',

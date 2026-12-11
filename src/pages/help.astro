@@ -34,6 +34,11 @@ const faqItems = [
     answer: `You are on the canvas pipeline (Twitch live, YouTube no-DVR live, Firefox blob streams, or any page that fell back to frame capture). Canvas redraws every frame and is more expensive than MSE. Lower resolution, hide chat, close background tabs, and confirm browser hardware acceleration is on.`,
   },
   {
+    category: 'Getting Started',
+    question: 'Is LagSync free? What does Pro add?',
+    answer: `The core of LagSync is free: the delay slider, the headphone test, the built-in presets and every supported site. <strong>LagSync Pro</strong> is an optional one-time purchase (no subscription) that adds a remembered delay for each site, keyboard shortcuts, your own named presets and the Stats page. If you installed LagSync before 15 December 2026 you already have all of it, free, forever. To restore a purchase in another browser, open the Pro tab and enter the email you paid with.`
+  },
+  {
     category: 'Platforms',
     question: 'Does it work on Netflix, Prime Video, Disney+?',
     answer: `Yes on Chrome, Edge, and Firefox (and Netflix works on Safari; Prime Video is not supported on Safari due to FairPlay native HLS). These are DRM and trim is blocked, so increases only kick in once the existing buffer drains. Start near 180 ms. On Prime, Auto-optimize sets <strong>Instant + 0s buffer</strong>. Set a fixed streaming quality in account settings and reload the player after changing extension settings.`,

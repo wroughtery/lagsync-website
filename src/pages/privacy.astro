@@ -23,7 +23,7 @@ import Footer from '../components/Footer.astro';
         <section>
           <h2 class="text-xl font-bold text-white mb-4 font-['Space_Mono'] uppercase text-sm tracking-widest border-b border-white/10 pb-2">02. Data Collection</h2>
           <p>
-            LagSync does not track your browsing history, does not use cookies, does not include analytics, and never transmits anything in normal use. There is no background reporting of any kind.
+            LagSync does not track your browsing history, does not use cookies, does not include analytics, and never transmits anything in normal use. There is no background reporting of any kind. The only other time anything leaves your browser is if you choose to buy LagSync Pro (see section 04).
           </p>
         </section>
 
@@ -43,7 +43,18 @@ import Footer from '../components/Footer.astro';
         </section>
 
         <section>
-          <h2 class="text-xl font-bold text-white mb-4 font-['Space_Mono'] uppercase text-sm tracking-widest border-b border-white/10 pb-2">04. Permissions</h2>
+          <h2 class="text-xl font-bold text-white mb-4 font-['Space_Mono'] uppercase text-sm tracking-widest border-b border-white/10 pb-2">04. Optional Pro Purchase</h2>
+          <p class="mb-4">Buying LagSync Pro is optional and only happens when you press Buy in the popup. Then:</p>
+          <ul class="list-disc pl-5 space-y-2">
+            <li>The extension sends a random one-time code (generated on your device, no personal data) to our payment service at api.lagsync.com, which opens a Stripe checkout page. Stripe, acting as merchant of record, collects your payment details, email address and billing country under its own privacy policy. We never see your card details.</li>
+            <li>From Stripe we receive your purchase confirmation, your email address and a purchase reference. We store your licence key, a one-way hash of your email address (so you can restore Pro in another browser by typing the same email), and nothing else about you. The licence key and the hash are kept for as long as your licence exists. A short-lived record linking your one-time code to the key is deleted after 30 days.</li>
+            <li>The licence key is checked inside the extension, offline. Using Pro sends nothing further. The key is kept in your browser's extension storage and syncs between your own browsers through your browser vendor, like your other settings.</li>
+            <li>Users who installed before Pro launched are verified locally and nothing is sent for them.</li>
+          </ul>
+        </section>
+
+        <section>
+          <h2 class="text-xl font-bold text-white mb-4 font-['Space_Mono'] uppercase text-sm tracking-widest border-b border-white/10 pb-2">05. Permissions</h2>
           <p class="mb-4">To function, LagSync requires the following permissions:</p>
           <ul class="list-disc pl-5 space-y-2">
             <li><code class="text-cyan-400">storage</code>: Used strictly to remember your delay presets and settings.</li>
@@ -53,21 +64,21 @@ import Footer from '../components/Footer.astro';
         </section>
 
         <section>
-          <h2 class="text-xl font-bold text-white mb-4 font-['Space_Mono'] uppercase text-sm tracking-widest border-b border-white/10 pb-2">05. Local Storage</h2>
+          <h2 class="text-xl font-bold text-white mb-4 font-['Space_Mono'] uppercase text-sm tracking-widest border-b border-white/10 pb-2">06. Local Storage</h2>
           <p>
             All configuration data (your custom offsets, toggles, and preferences) is stored within your browser's extension storage. This data never leaves your device, other than syncing between your own browsers via your browser vendor's built-in settings sync.
           </p>
         </section>
 
         <section>
-          <h2 class="text-xl font-bold text-white mb-4 font-['Space_Mono'] uppercase text-sm tracking-widest border-b border-white/10 pb-2">06. Third Parties</h2>
+          <h2 class="text-xl font-bold text-white mb-4 font-['Space_Mono'] uppercase text-sm tracking-widest border-b border-white/10 pb-2">07. Third Parties</h2>
           <p>
-            We do not sell or share data with third parties. Bug reports (section 03) are transported via Cloudflare and stored on GitHub in a private repository; both act purely as infrastructure providers and the data is used for nothing except handling your report. If you click a donation link provided within the extension (e.g., Ko-fi or PayPal), you will be subject to that specific platform's privacy policy.
+            We do not sell data. Pro purchases are processed by Stripe (section 04). Bug reports (section 03) are transported via Cloudflare and stored on GitHub in a private repository; Cloudflare (which also runs the payment service) and GitHub act purely as infrastructure providers and the data is used for nothing except handling your report. If you click a donation link provided within the extension (e.g., Ko-fi or PayPal), you will be subject to that specific platform's privacy policy.
           </p>
         </section>
 
         <div class="pt-10 border-t border-white/5">
-          <p class="text-xs font-['Space_Mono'] uppercase tracking-widest">Last Updated: August 2026</p>
+          <p class="text-xs font-['Space_Mono'] uppercase tracking-widest">Last Updated: December 2026</p>
           <a href="/" class="inline-block mt-6 text-cyan-500 hover:text-cyan-400 font-bold transition-colors">
             &larr; Back to Home
           </a>
